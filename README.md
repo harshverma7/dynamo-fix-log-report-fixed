@@ -1,11 +1,10 @@
-# Fixed Dynamo practice task: log-report
+# dynamo/log-report (fixed practice task)
 
-Harbor-calibrated fix of the broken `log-report` practice task.
+Parse `/app/access.log` and write `/app/report.json` with `total_requests`, `unique_ips`, and `top_path`.
 
-## Local calibration
+## Calibrate
 
 ```bash
-cd log-report   # or this repo root if cloned as the task dir
 harbor run -p . --agent oracle   # expect reward 1.0
 harbor run -p . --agent nop      # expect reward 0.0
 ```
@@ -13,10 +12,7 @@ harbor run -p . --agent nop      # expect reward 0.0
 ## Layout
 
 - `instruction.md` — agent prompt
+- `solution/` — oracle (`solve.sh` → `solve.py`)
+- `environment/Dockerfile` — single agent+verifier image (digest-pinned)
+- `tests/` — pytest verifier (overlaid only at verify time)
 - `task.toml` — Harbor manifest
-- `environment/Dockerfile` — digest-pinned Python image + pytest
-- `environment/access.log` — seed input
-- `solution/` — oracle
-- `tests/` — verifier (reward → `/logs/verifier/reward.txt`)
-
-**Removed:** `environment/solution_hint.py` (leaked reference solution).
